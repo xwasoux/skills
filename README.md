@@ -1,1 +1,44 @@
 # skills
+
+　Claude Code で使用するスキルを保管するリポジトリである。各スキルは特定の作業に適用する規約を定めており、プロジェクトをまたいで同じ規約を適用するためにここで一元管理する。
+
+## 収録スキル
+
+| スキル | 適用する作業 | 規定する内容 |
+| --- | --- | --- |
+| [document-style](document-style/SKILL.md) | README、技術仕様書、設計書などの Markdown 文書の作成・改訂 | 読者と目的の特定、文書・節・段落の構成、文体・表記、執筆後の検証 |
+| [git-workflow](git-workflow/SKILL.md) | Git リポジトリでの変更の開始・記録・統合・公開 | ブランチの命名、コミットの粒度とメッセージ、マージ、タグ、操作権限 |
+
+## ディレクトリ構成
+
+　リポジトリ直下にスキルごとのディレクトリを置く。各ディレクトリは `SKILL.md` を入口とし、詳細規約を `references/` に分割する。
+
+```
+.
+├── document-style/
+│   ├── SKILL.md
+│   └── references/
+└── git-workflow/
+    ├── SKILL.md
+    └── references/
+```
+
+　`SKILL.md` の冒頭には YAML front matter で `name` と `description` を記述する。Claude Code は `description` を読んで、そのスキルを適用する作業かどうかを判断する。
+
+## 利用方法
+
+　スキルのディレクトリを、Claude Code が読み込む場所に配置する。全プロジェクトで使用する場合は `~/.claude/skills/` に、特定のプロジェクトだけで使用する場合はそのプロジェクトの `.claude/skills/` に置く。
+
+```sh
+# 全プロジェクトで使用する場合（シンボリックリンクで本リポジトリの変更を反映する）
+ln -s "$(pwd)/document-style" ~/.claude/skills/document-style
+
+# 特定のプロジェクトだけで使用する場合
+cp -R git-workflow /path/to/project/.claude/skills/
+```
+
+　コピーした場合は、本リポジトリでの更新が自動では反映されない。複数のプロジェクトで同じ版を使用し続けるには、シンボリックリンクで配置する。
+
+## スキルの追加
+
+　新しいスキルは、リポジトリ直下に `<スキル名>/SKILL.md` を作成して追加する。ディレクトリ名は front matter の `name` と一致させる。追加したスキルは「収録スキル」の表に記載する。
