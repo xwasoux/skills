@@ -7,7 +7,7 @@
 | スキル | 適用する作業 | 規定する内容 |
 | --- | --- | --- |
 | [development-style](development-style/SKILL.md) | ソフトウェアの新規開発、機能追加、設計変更、不具合修正、リファクタリング及び検証 | 要求と構造の探索、要求の具体化、設計モデル、実装、検証、人間と AI の意思決定の分担 |
-| [document-style](document-style/SKILL.md) | README、技術仕様書、設計書などの Markdown 文書の作成・改訂 | 読者と目的の特定、文書・節・段落の構成、文体・表記、執筆後の検証 |
+| [document-style](document-style/SKILL.md) | README、技術仕様書、設計書などの Markdown 文書の作成・改訂 | 読者と目的の特定、文書・節・段落の構成、文章・表・図の選択、文体・表記、執筆後の検証 |
 | [git-workflow](git-workflow/SKILL.md) | Git リポジトリでの変更の開始・記録・統合・公開 | ブランチの命名、コミットの粒度とメッセージ、マージ、タグ、操作権限 |
 
 ## ディレクトリ構成
